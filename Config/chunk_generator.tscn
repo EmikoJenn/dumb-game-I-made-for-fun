@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6gvr00l5gxww"]
+
+[ext_resource type="Script" uid="uid://cj1a0cq7d2xls" path="res://Config/chunk_generator.gd" id="1_1wpng"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_1wpng")

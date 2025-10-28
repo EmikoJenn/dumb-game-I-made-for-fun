@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://u82lsgp8gdci"]
+
+[ext_resource type="Environment" uid="uid://c0w8gjiye0irr" path="res://Resources/level_1_environment.tres" id="1_q1066"]
+[ext_resource type="PackedScene" uid="uid://b6gvr00l5gxww" path="res://Config/chunk_generator.tscn" id="2_c7h3f"]
+[ext_resource type="PackedScene" uid="uid://ckvku3gm2ah6h" path="res://Entities/steve.tscn" id="3_gpd13"]
+[ext_resource type="PackedScene" uid="uid://ohrgx0m0c8np" path="res://Entities/block.tscn" id="4_ynurw"]
+[ext_resource type="PackedScene" uid="uid://dsm8uc8pamwgd" path="res://Entities/coin.tscn" id="5_5o4qq"]
+[ext_resource type="MeshLibrary" uid="uid://dr0u80q06tw6y" path="res://Resources/world-blocks-v1.tres" id="6_cpq5x"]
+
+[node name="Level1" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_q1066")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.805959, 0.369101, -0.462811, 0, 0.781814, 0.623511, 0.591971, -0.502525, 0.630111, -2.37268, 12.3544, 9.83182)
+shadow_enabled = true
+
+[node name="Floor_mc" parent="." instance=ExtResource("2_c7h3f")]
+
+[node name="Steve" parent="." instance=ExtResource("3_gpd13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.249, 70, 3.346)
+visible = false
+
+[node name="Blocks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.67446, -1.28707, 0.504195)
+visible = false
+
+[node name="Block1" parent="Blocks" instance=ExtResource("4_ynurw")]
+transform = Transform3D(1, 0, 0, 0, 0.931049, -0.364893, 0, 0.364893, 0.931049, 0, 3.01588, 0)
+
+[node name="Block2" parent="Blocks" instance=ExtResource("4_ynurw")]
+transform = Transform3D(1, 0, 0, 0, 0.954423, 0.298458, 0, -0.298458, 0.954423, 0, 4.63861, 0)
+
+[node name="Block3" parent="Blocks" instance=ExtResource("4_ynurw")]
+transform = Transform3D(0.354748, -0.279047, 0.892349, 0, 0.954423, 0.298458, -0.934962, -0.105877, 0.33858, 0.442605, 5.95515, 0)
+
+[node name="Block4" parent="Blocks" instance=ExtResource("4_ynurw")]
+transform = Transform3D(0.88728, 0.276215, -0.369378, -0.137723, 0.922978, 0.359366, 0.44019, -0.267987, 0.856981, -0.953039, 6.43704, 0)
+
+[node name="Coin1" parent="." instance=ExtResource("5_5o4qq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05904, 0.933636, -2.957)
+visible = false
+
+[node name="GridMap" type="GridMap" parent="."]
+visible = false
+mesh_library = ExtResource("6_cpq5x")
+data = {
+"cells": PackedInt32Array(-3, 65534, 655360, -3, 65535, 8, -3, 0, 8, -3, 1, 8, -3, 2, 1048585, -2, 2, 1048584, -1, 2, 1048584, -65536, 2, 1048584, -65535, 2, 1048584, -65534, 2, 655369, -65534, 1, 655368, -65534, 0, 655368, -65534, 65535, 1441801, -65535, 65535, 655360, -65536, 65535, 655360, -1, 65535, 655360, -2, 65535, 1441800, -2, 0, 655360, -2, 1, 655360, -1, 1, 655360, -1, 0, 655360, -65536, 1, 655360, -65535, 1, 655360, -65535, 0, 655360, -65536, 0, 655360, 1, 65535, 5, 65535, 65535, 1441797, 0, 65535, 1441794, 0, 65534, 1441793, 1, 65534, 4, 65535, 65534, 1441796, 1, 65533, 1441795, 65535, 65533, 1441795, 65534, 65534, 1441795, 65534, 65533, 1441795, 2, 65534, 1441795, 2, 65533, 1441795, 65533, 65533, 1, 65532, 65533, 0, 65532, 65534, 0, 65532, 65535, 0, 131068, 0, 1048578, 131068, 1, 1048577, 131068, 2, 1048576, 65532, 0, 1048576, 196604, 2, 1048578, 196604, 3, 1048577, 196604, 4, 1048576, 196604, 5, 1048576, 196605, 5, 1048576, 196606, 5, 1048576, 196607, 5, 1048576, 131072, 5, 1048576, 131073, 5, 1048576, 131074, 5, 1048576, 131074, 6, 1048576, 131073, 6, 1048576, 131072, 6, 1048576, 196607, 6, 1048576, 196606, 6, 1048576, 196605, 6, 1048576, 196604, 6, 1048576)
+}
+metadata/_editor_floor_ = Vector3(0, 2, 0)

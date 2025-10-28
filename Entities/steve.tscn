@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://ckvku3gm2ah6h"]
+
+[ext_resource type="Script" uid="uid://b6kwdxckgcjp" path="res://Entities/steve.gd" id="1_bh3ft"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bh3ft"]
+albedo_color = Color(0.2888, 0.68932, 0.76, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hdy3p"]
+material = SubResource("StandardMaterial3D_bh3ft")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bh3ft"]
+
+[node name="Steve" type="CharacterBody3D"]
+script = ExtResource("1_bh3ft")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_hdy3p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_bh3ft")
+
+[node name="Camera_Controller" type="Node3D" parent="."]
+top_level = true
+
+[node name="Camera_Target" type="Node3D" parent="Camera_Controller"]
+transform = Transform3D(1, 0, 0, 0, 0.958502, 0.285086, 0, -0.285086, 0.958502, 0, 1.18152, 2.7866)
+
+[node name="Camera3D" type="Camera3D" parent="Camera_Controller/Camera_Target"]
+current = true

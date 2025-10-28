@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsm8uc8pamwgd"]
+
+[ext_resource type="Script" uid="uid://c0t8xrpivg3t0" path="res://Entities/coin.gd" id="1_d5gmh"]
+[ext_resource type="ArrayMesh" uid="uid://bg5x0fnvcq7kh" path="res://Assets/Models/coin_mesh.res" id="2_0t63x"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d5gmh"]
+height = 0.390344
+radius = 0.632812
+
+[node name="Coin" type="Area3D"]
+script = ExtResource("1_d5gmh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.447209, 0, 0, 0, -1.95481e-08, -0.447209, 0, 0.447209, -1.95481e-08, 0, 0, 0)
+mesh = ExtResource("2_0t63x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 1.07224e-09, -0.0245301)
+shape = SubResource("CylinderShape3D_d5gmh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
